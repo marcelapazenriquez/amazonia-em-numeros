@@ -1,0 +1,218 @@
+recorte,nome,ano,focos
+País,Argentina,2020,73056
+País,Argentina,2021,31160
+País,Argentina,2022,42043
+País,Argentina,2023,25664
+País,Argentina,2024,31052
+País,Argentina,2025,29819
+País,Argentina,2026,16439
+País,Bolivia,2020,39265
+País,Bolivia,2021,34116
+País,Bolivia,2022,38786
+País,Bolivia,2023,40606
+País,Bolivia,2024,89479
+País,Bolivia,2025,17780
+País,Bolivia,2026,16241
+País,Brasil,2020,213799
+País,Brasil,2021,178133
+País,Brasil,2022,193060
+País,Brasil,2023,175656
+País,Brasil,2024,262724
+País,Brasil,2025,122670
+País,Brasil,2026,130757
+País,Chile,2020,3288
+País,Chile,2021,2958
+País,Chile,2022,2594
+País,Chile,2023,5943
+País,Chile,2024,2680
+País,Chile,2025,3227
+País,Chile,2026,3065
+País,Colombia,2020,20817
+País,Colombia,2021,12562
+País,Colombia,2022,15757
+País,Colombia,2023,13402
+País,Colombia,2024,16207
+País,Colombia,2025,11652
+País,Colombia,2026,13125
+País,Ecuador,2020,2440
+País,Ecuador,2021,955
+País,Ecuador,2022,2242
+País,Ecuador,2023,919
+País,Ecuador,2024,3040
+País,Ecuador,2025,866
+País,Ecuador,2026,624
+País,French Guiana,2020,209
+País,French Guiana,2021,88
+País,French Guiana,2022,113
+País,French Guiana,2023,363
+País,French Guiana,2024,270
+País,French Guiana,2025,249
+País,French Guiana,2026,327
+País,Guyana,2020,1264
+País,Guyana,2021,595
+País,Guyana,2022,468
+País,Guyana,2023,2267
+País,Guyana,2024,3073
+País,Guyana,2025,1320
+País,Guyana,2026,3253
+País,Paraguay,2020,36973
+País,Paraguay,2021,23409
+País,Paraguay,2022,15867
+País,Paraguay,2023,17852
+País,Paraguay,2024,22382
+País,Paraguay,2025,11138
+País,Paraguay,2026,9180
+País,Peru,2020,16462
+País,Peru,2021,10748
+País,Peru,2022,14544
+País,Peru,2023,12372
+País,Peru,2024,16267
+País,Peru,2025,6321
+País,Peru,2026,6610
+País,Suriname,2020,449
+País,Suriname,2021,209
+País,Suriname,2022,177
+País,Suriname,2023,884
+País,Suriname,2024,1048
+País,Suriname,2025,248
+País,Suriname,2026,911
+País,Uruguay,2020,1080
+País,Uruguay,2021,416
+País,Uruguay,2022,583
+País,Uruguay,2023,471
+País,Uruguay,2024,261
+País,Uruguay,2025,746
+País,Uruguay,2026,401
+País,Venezuela,2020,35402
+País,Venezuela,2021,15463
+País,Venezuela,2022,18553
+País,Venezuela,2023,24977
+País,Venezuela,2024,41249
+País,Venezuela,2025,22373
+País,Venezuela,2026,25934
+País,Total,2020,444504
+País,Total,2021,310812
+País,Total,2022,344787
+País,Total,2023,321376
+País,Total,2024,489732
+País,Total,2025,228409
+País,Total,2026,226867
+Região,Centro-Oeste,2020,64713
+Região,Centro-Oeste,2021,37511
+Região,Centro-Oeste,2022,35659
+Região,Centro-Oeste,2023,27490
+Região,Centro-Oeste,2024,69658
+Região,Centro-Oeste,2025,17658
+Região,Centro-Oeste,2026,13939
+Região,Nordeste,2020,36459
+Região,Nordeste,2021,46950
+Região,Nordeste,2022,43375
+Região,Nordeste,2023,49494
+Região,Nordeste,2024,44754
+Região,Nordeste,2025,51973
+Região,Nordeste,2026,43812
+Região,Norte,2020,87405
+Região,Norte,2021,66948
+Região,Norte,2022,98940
+Região,Norte,2023,85655
+Região,Norte,2024,120171
+Região,Norte,2025,36659
+Região,Norte,2026,65009
+Região,Sudeste,2020,15780
+Região,Sudeste,2021,18524
+Região,Sudeste,2022,10528
+Região,Sudeste,2023,8571
+Região,Sudeste,2024,22140
+Região,Sudeste,2025,11678
+Região,Sudeste,2026,5869
+Região,Sul,2020,9442
+Região,Sul,2021,8200
+Região,Sul,2022,4558
+Região,Sul,2023,4446
+Região,Sul,2024,6001
+Região,Sul,2025,4702
+Região,Sul,2026,2128
+Região,Total,2020,213799
+Região,Total,2021,178133
+Região,Total,2022,193060
+Região,Total,2023,175656
+Região,Total,2024,262724
+Região,Total,2025,122670
+Região,Total,2026,130757
+Região especial,Amazônia Legal,2020,145644
+Região especial,Amazônia Legal,2021,99309
+Região especial,Amazônia Legal,2022,141118
+Região especial,Amazônia Legal,2023,119384
+Região especial,Amazônia Legal,2024,184552
+Região especial,Amazônia Legal,2025,62573
+Região especial,Amazônia Legal,2026,88895
+Região especial,MAP,2020,12585
+Região especial,MAP,2021,11049
+Região especial,MAP,2022,13914
+Região especial,MAP,2023,9024
+Região especial,MAP,2024,11579
+Região especial,MAP,2025,3571
+Região especial,MAP,2026,3498
+Região especial,MATOPIBA,2020,31565
+Região especial,MATOPIBA,2021,33883
+Região especial,MATOPIBA,2022,37076
+Região especial,MATOPIBA,2023,34364
+Região especial,MATOPIBA,2024,40875
+Região especial,MATOPIBA,2025,37495
+Região especial,MATOPIBA,2026,30194
+Região especial,Vale Paraíba - SP,2020,286
+Região especial,Vale Paraíba - SP,2021,194
+Região especial,Vale Paraíba - SP,2022,102
+Região especial,Vale Paraíba - SP,2023,93
+Região especial,Vale Paraíba - SP,2024,223
+Região especial,Vale Paraíba - SP,2025,185
+Região especial,Vale Paraíba - SP,2026,21
+Bioma,Amazônia,2020,99158
+Bioma,Amazônia,2021,72750
+Bioma,Amazônia,2022,111827
+Bioma,Amazônia,2023,92451
+Bioma,Amazônia,2024,133130
+Bioma,Amazônia,2025,36558
+Bioma,Amazônia,2026,66545
+Bioma,Caatinga,2020,12085
+Bioma,Caatinga,2021,16198
+Bioma,Caatinga,2022,13191
+Bioma,Caatinga,2023,17888
+Bioma,Caatinga,2024,14847
+Bioma,Caatinga,2025,19161
+Bioma,Caatinga,2026,15124
+Bioma,Cerrado,2020,61897
+Bioma,Cerrado,2021,61455
+Bioma,Cerrado,2022,55443
+Bioma,Cerrado,2023,47946
+Bioma,Cerrado,2024,79144
+Bioma,Cerrado,2025,53903
+Bioma,Cerrado,2026,40690
+Bioma,Mata Atlântica,2020,17144
+Bioma,Mata Atlântica,2021,18435
+Bioma,Mata Atlântica,2022,10609
+Bioma,Mata Atlântica,2023,10639
+Bioma,Mata Atlântica,2024,20738
+Bioma,Mata Atlântica,2025,11728
+Bioma,Mata Atlântica,2026,7520
+Bioma,Pampa,2020,1644
+Bioma,Pampa,2021,1201
+Bioma,Pampa,2022,667
+Bioma,Pampa,2023,699
+Bioma,Pampa,2024,409
+Bioma,Pampa,2025,674
+Bioma,Pampa,2026,310
+Bioma,Pantanal,2020,21871
+Bioma,Pantanal,2021,8094
+Bioma,Pantanal,2022,1323
+Bioma,Pantanal,2023,6033
+Bioma,Pantanal,2024,14456
+Bioma,Pantanal,2025,646
+Bioma,Pantanal,2026,568
+Bioma,Total,2020,213799
+Bioma,Total,2021,178133
+Bioma,Total,2022,193060
+Bioma,Total,2023,175656
+Bioma,Total,2024,262724
+Bioma,Total,2025,122670
+Bioma,Total,2026,130757
