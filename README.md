@@ -31,6 +31,7 @@ Na rota Rio–Belém, o avião cruza o Cerrado de Goiás e do Tocantins antes de
 
 <p>
   <img src="graficos/04_queimadas_amazonia_x_brasil.png" width="40%" alt="Gráfico: focos de queimada de 1º de janeiro a 26 de novembro, Amazônia e resto do Brasil, 2020 a 2026">
+  <img src="graficos/06_queimadas_amazonia_mensal.png" width="40%" alt="Gráfico: focos de queimada por mês na Amazônia, 2026 contra a média de 1998 a 2025">
   <img src="graficos/05_queimadas_variacao_biomas.png" width="40%" alt="Gráfico: variação dos focos de queimada por bioma, 2026 contra 2025">
 </p>
 
@@ -40,6 +41,8 @@ Na rota Rio–Belém, o avião cruza o Cerrado de Goiás e do Tocantins antes de
 | Focos no resto do Brasil | **86.112 → 64.212 (−25%)** |
 | Amazônia em 2026 contra a média de 2020–2024 | **−35%** |
 | Parte da Amazônia nos focos do país | **30% → 51%** |
+| Amazônia, novembro de 2026 (até 26/11) contra a média do INPE | **18.058 × 12.656 (+43%)** |
+| Parte do fogo do ano que caiu em outubro e novembro | **56%, a maior da série** (média: 31%) |
 
 Para refazer: `source("R/queimadas_biomas.R", encoding = "UTF-8")`.
 

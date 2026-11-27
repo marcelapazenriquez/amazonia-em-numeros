@@ -156,4 +156,48 @@ g5 <- ggplot(g5_dados, aes(var, reorder(nome, var), fill = nome == "Amazônia"))
         axis.text.y = element_text(colour = "#1f1f1d", size = 12))
 salvar(g5, "05_queimadas_variacao_biomas.png")
 
-message("Pronto: dados/queimadas_focos.csv e graficos/04_*.png, 05_*.png")
+# Gráfico 6: Amazônia mês a mês, 2026 contra a média histórica do INPE
+# Arquivo: historico_focos_brasil_biomas_amazonia_mensal.csv (Situação Atual -> Estatísticas
+# por bioma -> Amazônia -> tabela mensal). A linha "Média*" é a média do próprio INPE (1998-2025).
+MESES <- c("Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho",
+           "Agosto","Setembro","Outubro","Novembro","Dezembro")
+mensal <- read_csv(file.path(pasta, "historico_focos_brasil_biomas_amazonia_mensal.csv"),
+                   col_types = cols(.default = "c"), na = c("-", ""), locale = locale(encoding = "UTF-8")) |>
+  pivot_longer(all_of(MESES), names_to = "mes", values_to = "focos") |>
+  mutate(focos = as.numeric(focos), mes_n = match(mes, MESES))
+anual_mensal <- mensal |> filter(grepl("^[0-9]{4}$", Ano)) |> mutate(Ano = as.integer(Ano))
+media <- mensal |> filter(Ano == "Média*")
+a26   <- anual_mensal |> filter(Ano == 2026, !is.na(focos))
+
+nov26 <- a26$focos[a26$mes_n == 11]; nov_media <- media$focos[media$mes_n == 11]
+on_share <- anual_mensal |> filter(mes_n <= 11) |> group_by(Ano) |>
+  summarise(total = sum(focos), out_nov = sum(focos[mes_n %in% 10:11]), .groups = "drop") |>
+  filter(!is.na(total)) |> mutate(parte = out_nov / total)
+cat("5. Amazônia, novembro de 2026 (até 26/11):", br(nov26), "| média do INPE:", br(nov_media),
+    "|", pct(nov26 / nov_media - 1), "\n")
+cat("6. Parte dos focos de jan-nov que caiu em out-nov: 2026",
+    paste0(round(100 * on_share$parte[on_share$Ano == 2026]), "%"),
+    "| maior ano anterior", paste0(round(100 * max(on_share$parte[on_share$Ano < 2026])), "%"),
+    "| média 1999-2025", paste0(round(100 * mean(on_share$parte[on_share$Ano < 2026])), "%"), "\n")
+cat("Esperado: 18.058 x 12.656 (+43%) | 56% contra 51% (2009) e média de 31%\n\n")
+
+g6 <- ggplot() +
+  geom_col(data = media, aes(mes_n, focos), fill = "#c9c8c1", width = 0.7) +
+  geom_line(data = a26, aes(mes_n, focos), colour = FOGO, linewidth = 1.3) +
+  geom_point(data = a26, aes(mes_n, focos), colour = FOGO, size = 2.4) +
+  annotate("text", x = 8.6, y = 33500, label = "média\n1998-2025", colour = CINZA, size = 3.4, hjust = 1, lineheight = 0.9) +
+  annotate("text", x = 11.25, y = 21500, label = "2026", colour = FOGO, size = 4, fontface = "bold", hjust = 0.5) +
+  scale_x_continuous(breaks = 1:12, labels = c("jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez")) +
+  scale_y_continuous(labels = br, limits = c(0, 35000)) +
+  labs(title = "Na Amazônia, a temporada\nde fogo atrasou",
+       subtitle = "Focos de queimada por mês. Agosto e setembro de 2026\nficaram mais de 60% abaixo da média; novembro, até o\ndia 26, já está 43% acima. Out. e nov. concentram 56%\ndos focos do ano, a maior parcela da série.",
+       x = NULL, y = "focos de queimada por mês",
+       caption = paste0(
+         "Marcela Paz Enríquez · Amazônia em Números\n",
+         "Fonte: INPE, Programa Queimadas. data.inpe.br/queimadas -> Situação Atual -> Estatísticas por bioma\n",
+         "-> Amazônia -> tabela mensal -> baixar CSV (extraído em 27/11/2026). Satélite de referência (AQUA, tarde).\n",
+         "Média: linha \"Média*\" da própria tabela do INPE. Novembro de 2026 até o dia 26.")) +
+  tema
+salvar(g6, "06_queimadas_amazonia_mensal.png")
+
+message("Pronto: dados/queimadas_focos.csv e graficos/04, 05 e 06")
