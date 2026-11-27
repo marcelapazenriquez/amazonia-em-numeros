@@ -2,10 +2,10 @@
 
 Nesta semana, a fumaça das queimadas no Pará fechou escolas em Manaus. Fui aos dados do INPE para entender o tamanho disso.
 
-Em 2025, a Amazônia teve o menor número de focos de queimada dos últimos sete anos. Em 2026, o fogo voltou, e voltou só para ela. Três resultados, com dados até 27 de novembro:
+Em 2025, a Amazônia teve o menor número de focos de queimada dos últimos sete anos. Em 2026, o fogo voltou, e voltou só para ela. Três resultados, comparando o mesmo período de cada ano (1º de janeiro a 26 de novembro):
 
-1. Na Amazônia, os focos subiram 82%: de 36.558 em todo o ano de 2025 para 66.545 até agora.
-2. No resto do Brasil, caíram 25%. Cerrado, Caatinga, Mata Atlântica, Pantanal e Pampa queimaram menos até agora do que em todo o ano de 2025. A Amazônia foi o único bioma que piorou.
+1. Na Amazônia, os focos subiram 82%: de 36.558 em 2025 para 66.545 em 2026.
+2. No resto do Brasil, caíram 25%. Cerrado, Caatinga, Mata Atlântica, Pantanal e Pampa queimaram menos que em 2025. A Amazônia foi o único bioma que piorou.
 3. Com isso, a Amazônia voltou a concentrar metade dos focos do país (51%, contra 30% em 2025).
 
 Dois cuidados na leitura. Primeiro, 2026 ainda está 35% abaixo da média de 2020 a 2024: o ano é ruim em comparação com 2025, não um recorde. Segundo, o pico veio tarde. Segundo o INPE, só em novembro foram quase 18 mil focos na Amazônia, 42% acima da média histórica do mês, com o Pará à frente, numa seca agravada pelo El Niño.

@@ -30,11 +30,11 @@ Na rota Rio–Belém, o avião cruza o Cerrado de Goiás e do Tocantins antes de
 ## #2. O fogo voltou para a Amazônia
 
 <p>
-  <img src="graficos/04_queimadas_amazonia_x_brasil.png" width="40%" alt="Gráfico: focos de queimada por ano na Amazônia e no resto do Brasil, 2020 a 2026">
+  <img src="graficos/04_queimadas_amazonia_x_brasil.png" width="40%" alt="Gráfico: focos de queimada de 1º de janeiro a 26 de novembro, Amazônia e resto do Brasil, 2020 a 2026">
   <img src="graficos/05_queimadas_variacao_biomas.png" width="40%" alt="Gráfico: variação dos focos de queimada por bioma, 2026 contra 2025">
 </p>
 
-| Resultado (2026 até 27/11 contra todo o ano de 2025) | Valor |
+| Resultado (focos de 1º/jan a 26/nov, 2026 contra 2025) | Valor |
 |---|---|
 | Focos na Amazônia | **36.558 → 66.545 (+82%)** |
 | Focos no resto do Brasil | **86.112 → 64.212 (−25%)** |
@@ -93,7 +93,7 @@ shell.exec(getwd())   # no Mac, use: system("open .")
 | [`dados/brutos/`](dados/brutos) | Arquivos originais do INPE, sem nenhuma alteração |
 | [`R/prodes_biomas.R`](R/prodes_biomas.R) | Código que lê os arquivos do INPE, organiza a base e gera os gráficos |
 | [`dados/brutos/queimadas/`](dados/brutos/queimadas) | Arquivos originais do Programa Queimadas (INPE), sem nenhuma alteração |
-| [`dados/queimadas_focos.csv`](dados/queimadas_focos.csv) | Focos por ano, por país, região e bioma, numa tabela só |
+| [`dados/queimadas_focos.csv`](dados/queimadas_focos.csv) | Focos de 1º/jan a 26/nov de cada ano, por país, região e bioma, numa tabela só |
 | [`R/queimadas_biomas.R`](R/queimadas_biomas.R) | Código do post #2 |
 | [`graficos/`](graficos) | Gráficos usados nos posts |
 | [`posts/`](posts) | Texto e imagens de cada post publicado |
@@ -108,7 +108,7 @@ shell.exec(getwd())   # no Mac, use: system("open .")
 - **Bioma Amazônia ≠ Amazônia Legal:** o recorte aqui é o bioma, separado em floresta e não floresta. A taxa da Amazônia Legal, mais citada na imprensa, inclui áreas de Cerrado e por isso é diferente.
 - **Comparação Amazônia × Cerrado:** o PRODES Cerrado mede toda a vegetação nativa (savanas, campos e florestas). Por isso a Amazônia é comparada pela soma de floresta e não floresta. Usar só a floresta subestimaria a Amazônia.
 - **2026:** só Amazônia (floresta) e Cerrado têm valor de 2026 no painel, e a série de não floresta termina em 2025. Por isso a comparação vai até 2025. Os valores de 2026 podem ser preliminares.
-- **Queimadas (post #2):** INPE, Programa Queimadas, [Situação Atual](https://terrabrasilis.dpi.inpe.br/queimadas/situacao-atual/) → Estatísticas → histórico dos últimos 7 anos (países, regiões, regiões especiais e biomas) → baixar CSV. Extraído em 27/11/2026. Conta focos do satélite de referência (AQUA, passagem da tarde), o único usado pelo INPE para comparar anos. **2026 é parcial** (1º/jan a 27/nov). Foco de calor não é área queimada: um incêndio grande pode gerar vários focos, e um foco pode ser uma queimada controlada.
+- **Queimadas (post #2):** INPE, Programa Queimadas, [data.inpe.br/queimadas](https://data.inpe.br/queimadas) → Situação Atual → Tabela anual comparativa → aba Últimos 7 anos (países, regiões, regiões especiais e biomas) → baixar CSV. Extraído em 27/11/2026. Conta focos do satélite de referência (AQUA, passagem da tarde), o único usado pelo INPE para comparar anos. **Todos os anos cobrem o mesmo período, de 1º/jan a 26/nov**, então a comparação entre anos é direta. Foco de calor não é área queimada: um incêndio grande pode gerar vários focos, e um foco pode ser uma queimada controlada.
 - **Mapeamento bienal:** nos primeiros anos, alguns biomas foram mapeados a cada dois anos e o INPE divide o valor igualmente entre os dois anos. Esses casos estão marcados na base e não têm variação anual calculada (nem o ano seguinte a eles).
 
 ---

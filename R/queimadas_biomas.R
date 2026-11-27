@@ -13,7 +13,8 @@
 #    3. Mostra no Console a conferência dos números do post
 #    4. Gera os gráficos em graficos/
 #
-#  ATENÇÃO: 2026 é parcial (focos até a data de extração, 27/11/2026).
+#  ATENÇÃO: todos os anos cobrem o mesmo período, de 1º/jan a 26/nov
+#  (a tabela do INPE compara o acumulado até a data da extração).
 # =====================================================================
 
 
@@ -30,8 +31,9 @@ suppressPackageStartupMessages({
 
 
 # ---- 1. Ler os arquivos do INPE ---------------------------------------
-# Cada arquivo foi baixado do Portal Queimadas (Situação Atual -> Estatísticas),
-# tabela "histórico dos últimos 7 anos" do satélite de referência (AQUA, tarde).
+# Cada arquivo foi baixado do Portal Queimadas (data.inpe.br/queimadas -> Situação Atual),
+# "Tabela anual comparativa", aba "Últimos 7 anos", satélite de referência (AQUA, tarde).
+# Cada ano conta os focos de 1º/jan a 26/nov.
 # Colunas: nome (país, região ou bioma) e um ano por coluna (2020 a 2026).
 pasta <- "dados/brutos/queimadas"
 if (!dir.exists(pasta)) {
@@ -76,7 +78,7 @@ fora_25 <- tot_25 - amaz_25;        fora_26 <- tot_26 - amaz_26
 media_20_24 <- mean(biomas$focos[biomas$nome == "Amazônia" & biomas$ano %in% 2020:2024])
 
 cat("\n================ CONFERÊNCIA DO POST #2 ================\n")
-cat("1. Amazônia: ", br(amaz_25), "(2025) ->", br(amaz_26), "(2026, até 27/11):", pct(amaz_26 / amaz_25 - 1), "\n")
+cat("1. Amazônia: ", br(amaz_25), "(2025) ->", br(amaz_26), "(2026), ambos de 1º/jan a 26/nov:", pct(amaz_26 / amaz_25 - 1), "\n")
 cat("2. Resto do Brasil:", br(fora_25), "->", br(fora_26), ":", pct(fora_26 / fora_25 - 1), "\n")
 cat("3. Amazônia em 2026 contra a média de 2020-2024 (", br(media_20_24), "):", pct(amaz_26 / media_20_24 - 1), "\n")
 cat("4. Parte da Amazônia nos focos do Brasil: 2025", paste0(round(100 * amaz_25 / tot_25), "%"), "| 2026", paste0(round(100 * amaz_26 / tot_26), "%"), "\n")
@@ -90,9 +92,9 @@ AM <- "#1baf7a"; FOGO <- "#eb6834"; FUNDO <- "#fcfcfb"; CINZA <- "#6b6a63"
 
 rodape <- paste0(
   "Marcela Paz Enríquez · Amazônia em Números\n",
-  "Fonte: INPE, Programa Queimadas. terrabrasilis.dpi.inpe.br/queimadas/situacao-atual/ -> Estatísticas ->\n",
-  "histórico dos últimos 7 anos por bioma -> baixar CSV (extraído em 27/11/2026). Satélite de referência (AQUA, tarde).\n",
-  "2026 parcial: focos de 1º/jan a 27/nov.")
+  "Fonte: INPE, Programa Queimadas. data.inpe.br/queimadas -> Situação Atual -> Tabela anual comparativa\n",
+  "-> Últimos 7 anos -> baixar CSV (extraído em 27/11/2026). Satélite de referência (AQUA, tarde).\n",
+  "Todos os anos: focos de 1º/jan a 26/nov.")
 
 tema <- theme_minimal(base_size = 13) +
   theme(plot.background     = element_rect(fill = FUNDO, colour = NA),
@@ -117,9 +119,7 @@ g4_dados <- biomas |>
   pivot_longer(-ano, names_to = "grupo", values_to = "focos")
 
 g4 <- ggplot(g4_dados, aes(ano, focos, colour = grupo)) +
-  annotate("rect", xmin = 2025.5, xmax = 2026.5, ymin = -Inf, ymax = Inf, fill = "#efeee9") +
-  annotate("text", x = 2026, y = 140000, label = "até\n27/nov", size = 3.2, colour = CINZA, vjust = 1) +
-  geom_line(linewidth = 1.3) +
+      geom_line(linewidth = 1.3) +
   geom_point(size = 2.4) +
   geom_text(data = filter(g4_dados, ano == 2026),
             aes(label = paste0(grupo, "\n", br(focos)),
@@ -127,10 +127,11 @@ g4 <- ggplot(g4_dados, aes(ano, focos, colour = grupo)) +
             hjust = 0, nudge_x = 0.12, fontface = "bold", size = 3.4, lineheight = 0.9) +
   scale_colour_manual(values = c("Amazônia" = FOGO, "Resto do Brasil" = "#9a998f")) +
   scale_y_continuous(labels = br, limits = c(0, 140000)) +
-  scale_x_continuous(breaks = 2020:2026, expand = expansion(add = c(0.3, 1.6))) +
+  scale_x_continuous(breaks = 2020:2026, expand = expansion(add = c(0.3, 1.9))) +
+  coord_cartesian(clip = "off") +
   labs(title = "Em 2026, o fogo subiu\nna Amazônia e caiu no resto\ndo Brasil",
-       subtitle = "Focos de queimada por ano. Na Amazônia, +82% sobre 2025,\no ano mais baixo da série, mas ainda 35% abaixo da\nmédia de 2020-2024. No resto do Brasil, -25%.",
-       x = NULL, y = "focos de queimada por ano", caption = rodape) +
+       subtitle = "Focos de queimada de 1º/jan a 26/nov de cada ano.\nNa Amazônia, +82% sobre 2025, o ano mais baixo da\nsérie, mas 35% abaixo da média de 2020-2024.\nNo resto do Brasil, -25%.",
+       x = NULL, y = "focos de queimada (1º/jan a 26/nov)", caption = rodape) +
   tema
 salvar(g4, "04_queimadas_amazonia_x_brasil.png")
 
@@ -148,7 +149,7 @@ g5 <- ggplot(g5_dados, aes(var, reorder(nome, var), fill = nome == "Amazônia"))
   scale_fill_manual(values = c(`FALSE` = "#c9c8c1", `TRUE` = FOGO)) +
   scale_x_continuous(labels = function(x) paste0(round(100 * x), "%"), limits = c(-0.8, 1.1)) +
   labs(title = "Só a Amazônia queimou\nmais em 2026",
-       subtitle = "Variação dos focos de queimada, 2026 (até 27/nov)\ncontra o ano inteiro de 2025",
+       subtitle = "Variação dos focos de queimada de 2026 contra 2025,\nde 1º/jan a 26/nov de cada ano",
        x = NULL, y = NULL, caption = rodape) +
   tema +
   theme(panel.grid.major.y = element_blank(), panel.grid.major.x = element_line(),
